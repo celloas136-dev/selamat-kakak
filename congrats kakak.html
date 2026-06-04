@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congrats Kakak!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        /* Tempat Emoji (Menggantikan Foto) */
+        .emoji-container {
+            font-size: 8rem; /* Ukuran emoji besar agar pas di tengah */
+            line-height: 1;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .text-content {
+            font-size: 1.1rem;
+            color: #334155;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .highlight {
+            color: #0284c7;
+            font-size: 1.4rem;
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37,  99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Animasi Bintang */
+        .star {
+            position: absolute;
+            color: #fbbf24;
+            font-size: 24px;
+            pointer-events: none;
+            animation: floatUp 3s linear infinite;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <!-- Foto diganti dengan elemen emoji ini -->
+        <div class="emoji-container" id="displayEmoji">🥳</div>
+        
+        <div class="text-content" id="messageText">
+            <span class="highlight">CONGRATS KAKAK 🎉</span>
+            nice hard work, bapak mesti bangga neng kakakkkk awak dewe usaha bareng bareng yaa mesti iso ben bapak bangga
+        </div>
+
+        <div class="btn-container" id="buttonContainer">
+            <button class="btn btn-primary" onclick="pilihAyo()">ayo, berusaha</button>
+            <button class="btn btn-secondary" onclick="pilihGaAh()">ga sek ah</button>
+        </div>
+    </div>
+
+    <script>
+        // Efek konfeti otomatis saat dibuka
+        window.addEventListener('DOMContentLoaded', () => {
+            confetti({ particleCount: 80, spread: 60, origin: { x: 0.1, y: 0.6 } });
+            confetti({ particleCount: 80, spread: 60, origin: { x: 0.9, y: 0.6 } });
+        });
+
+        // Aksi jika memilih "ayo, berusaha"
+        function pilihAyo() {
+            // Ganti emoji menjadi emoji kedua (😁)
+            document.getElementById('displayEmoji').innerHTML = '😁';
+
+            // Ubah teks pesan
+            document.getElementById('messageText').innerHTML = `
+                <span class="highlight" style="color: #eab308;">🌟 Pilihan Bagus!</span>
+                good choice kakak, aku bakalan berusaha yoan ben iso berguna kedepan e
+            `;
+            
+            document.getElementById('buttonContainer').style.display = 'none';
+
+            // Jalankan animasi bintang
+            setInterval(createStar, 300);
+        }
+
+        // Aksi jika memilih "ga sek ah"
+        function pilihGaAh() {
+            // Opsional: Mengubah emoji menjadi cemberut/kesal saat ditolak
+            document.getElementById('displayEmoji').innerHTML = '😒';
+
+            document.getElementById('messageText').innerHTML = `
+                <span class="highlight" style="color: #ef4444; font-size: 3rem; margin-top: 20px;">dih 😒</span>
+            `;
+            document.getElementById('buttonContainer').style.display = 'none';
+        }
+
+        // Fungsi pembantu animasi bintang
+        function createStar() {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.innerHTML = '★';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.body.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
